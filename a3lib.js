@@ -3,7 +3,7 @@
    البرنامج يحمل المفتاح العام فقط. المفتاح الخاص لا يغادر جهاز صاحب Activation 3. */
 (function(g){
 const AB="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const APPS={CA:"محاسب الكنيسة",SP:"Smart Priest",MC:"Mind Catalog"};
+const APPS={CA:"محاسب الكنيسة",SP:"Smart Priest",MC:"Mind Catalog",KR:"كرم الرب"};
 const EPOCH=Date.UTC(2020,0,1),DAY=86400000;
 function enc(b){let o="",bits=0,v=0;for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){o+=AB[(v>>>(bits-5))&31];bits-=5}v&=(1<<bits)-1}if(bits)o+=AB[(v<<(5-bits))&31];return o}
 function dec(s){s=String(s).toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");const o=[];let bits=0,v=0;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;v=(v<<5)|i;bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;v&=(1<<bits)-1}}return new Uint8Array(o)}
